@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WantiGuard Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">WantiGuard</p>
+        <h1>Painel de Monitoramento Defensivo</h1>
+        <p class="subtitle">Visibilidade de arquivos, processos, portas, serviços e conexões externas em tempo real.</p>
+        <p class="subtitle" id="protection-status">Protection mode: carregando...</p>
+      </div>
+      <div class="actions">
+        <button id="scan-files-btn">Scan de Arquivos</button>
+        <button id="scan-processes-btn">Scan de Processos</button>
+        <button id="scan-network-btn">Scan de Rede</button>
+      </div>
+    </header>
+
+    <section class="grid overview" id="overview-cards">
+      <article class="card metric">
+        <h2>Arquivos Escaneados</h2>
+        <p id="metric-files">0</p>
+      </article>
+      <article class="card metric">
+        <h2>Alertas</h2>
+        <p id="metric-alerts">0</p>
+      </article>
+      <article class="card metric">
+        <h2>Conexões Externas</h2>
+        <p id="metric-external">0</p>
+      </article>
+      <article class="card metric">
+        <h2>Portas Abertas</h2>
+        <p id="metric-ports">0</p>
+      </article>
+      <article class="card metric">
+        <h2>Processos</h2>
+        <p id="metric-processes">0</p>
+      </article>
+      <article class="card metric">
+        <h2>Serviços</h2>
+        <p id="metric-services">0</p>
+      </article>
+    </section>
+
+    <section class="grid split">
+      <article class="card">
+        <h2>Pastas Monitoradas</h2>
+        <form id="watch-path-form" class="inline-form">
+          <input type="text" id="watch-path-input" placeholder="C:\diretorio\para\monitorar" required>
+          <button type="submit">Adicionar</button>
+        </form>
+        <ul id="watch-path-list" class="mono-list"></ul>
+        <h2 class="subheading">Pre-check antes de executar</h2>
+        <form id="precheck-form" class="inline-form">
+          <input type="text" id="precheck-input" placeholder="C:\arquivo.exe" required>
+          <button type="submit">Analisar</button>
+        </form>
+        <p id="precheck-result" class="mono">Nenhuma análise executada.</p>
+      </article>
+
+      <article class="card">
+        <h2>Jobs de Scan</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tipo</th>
+                <th>Status</th>
+                <th>Progresso</th>
+                <th>Mensagem</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid split">
+      <article class="card">
+        <h2>Conexões TCP</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Processo</th>
+                <th>Origem</th>
+                <th>Destino</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="connections-body"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Processos Suspeitos</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>PID</th>
+                <th>Nome</th>
+                <th>Risco</th>
+                <th>Mem (MB)</th>
+                <th>Caminho</th>
+              </tr>
+            </thead>
+            <tbody id="processes-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="grid split">
+      <article class="card">
+        <h2>Serviços do Sistema</h2>
+        <div class="table-wrap compact">
+          <table>
+            <thead>
+              <tr>
+                <th>Serviço</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="services-body"></tbody>
+          </table>
+        </div>
+      </article>
+      <article class="card">
+        <h2>Alertas Recentes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Horário</th>
+                <th>Sev</th>
+                <th>Origem</th>
+                <th>Resumo</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-body"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

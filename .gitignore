@@ -1,0 +1,22 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE
+.vs/
+.vscode/
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+
+# OS
+Thumbs.db
+Desktop.ini
